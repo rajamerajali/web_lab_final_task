@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Bulk Products (Admin)</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; background: #f4f4f9; }
+        button { padding: 15px 30px; font-size: 18px; background: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #219150; }
+        #status { margin-top: 20px; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+
+    <h2>Bulk Product Adder (Admin Only)</h2>
+    <p>Yeh button dabane se database mein multiple products add ho jayenge.</p>
+    <button id="addBtn">Upload 8 Products to Database</button>
+    <div id="status"></div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // Aapki Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyD1XfqgS4OQTyaD9Fyt3_lobw4CAeHq3rY",
+            authDomain: "mylabproject-bc978.firebaseapp.com",
+            projectId: "mylabproject-bc978",
+            storageBucket: "mylabproject-bc978.firebasestorage.app",
+            messagingSenderId: "220868885275",
+            appId: "1:220868885275:web:cddab5539752aee8ceb1be"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Products ka Data (Images ke sath)
+        const dummyProducts = [
+            { name: "Wireless Headphones", price: 2500, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80" },
+            { name: "Smart Watch", price: 3500, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" },
+            { name: "Running Shoes", price: 4200, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" },
+            { name: "Leather Wallet", price: 1200, image: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=400&q=80" },
+            { name: "Sunglasses", price: 1500, image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400&q=80" },
+            { name: "Gaming Mouse", price: 2800, image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&q=80" },
+            { name: "Backpack", price: 2200, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80" },
+            { name: "Coffee Mug", price: 600, image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400&q=80" }
+        ];
+
+        document.getElementById('addBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('addBtn');
+            const status = document.getElementById('status');
+            
+            btn.disabled = true;
+            btn.innerText = "Uploading... Please wait";
+            status.innerText = "";
+
+            try {
+                // Loop chala kar saare products add karna
+                for (let p of dummyProducts) {
+                    await addDoc(collection(db, "products"), p);
+                }
+                status.style.color = "green";
+                status.innerText = "✅ 8 Products successfully database mein add ho gaye!";
+                btn.innerText = "Done!";
+            } catch (error) {
+                console.error("Error adding products: ", error);
+                status.style.color = "red";
+                status.innerText = "❌ Error aaya: " + error.message;
+                btn.disabled = false;
+                btn.innerText = "Try Again";
+            }
+        });
+    </script>
+</body>
+</html>

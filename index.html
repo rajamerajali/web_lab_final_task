@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyStore | Advanced Firebase E-commerce</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">🛍️ MyStore</div>
+        <div class="user-info">
+            <span id="userEmailDisplay"></span>
+            <button id="logoutBtn" class="btn btn-danger" style="display: none;">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Auth Screen (Login/Signup) -->
+    <div id="authSection" class="container auth-container">
+        <div class="auth-card">
+            <h2>Welcome Back</h2>
+            <p>Login or create an account to shop</p>
+            <div id="message" class="message"></div>
+            <input type="email" id="email" placeholder="Email Address">
+            <input type="password" id="password" placeholder="Password (min 6 characters)">
+            <div class="auth-buttons">
+                <button id="loginBtn" class="btn btn-primary">Login</button>
+                <button id="signupBtn" class="btn btn-secondary">Signup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shop Screen (Hidden until login) -->
+    <div id="shopSection" class="container shop-container" style="display: none;">
+        
+        <!-- Product Grid -->
+        <div class="products-area">
+            <div class="section-header">
+                <h2>Available Products</h2>
+            </div>
+            <div id="productList" class="product-grid">
+                <!-- Products will load here -->
+            </div>
+        </div>
+
+        <!-- Shopping Cart Sidebar -->
+        <div class="cart-area">
+            <h2>Your Cart 🛒</h2>
+            <div id="cartItems">
+                <p class="empty-cart">Cart is empty. Add some products!</p>
+            </div>
+            <div class="cart-summary">
+                <div class="total-row">
+                    <h3>Total:</h3>
+                    <h3>Rs. <span id="cartTotal">0</span></h3>
+                </div>
+                <button id="checkoutBtn" class="btn btn-success">Proceed to Checkout</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Firebase Script -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
